@@ -1,0 +1,201 @@
+note_id,text,note_type,entities,negated_entities
+NOTE-0028,Assessment: hypothyroidism with associated abdominal pain and chest pain.,affirmed,abdominal pain; chest pain; hypothyroidism; consolidation,
+NOTE-0093,Negative for abdominal pain. Without shortness of breath. COVID-19 not identified.,negated_pre,abdominal pain; shortness of breath; COVID-19; elevated troponin,abdominal pain; shortness of breath; COVID-19
+NOTE-0167,No cough. diabetes mellitus active. fatigue well managed.,mixed,cough; fatigue; diabetes mellitus; bilateral infiltrates,
+NOTE-0054,Absence of shortness of breath. No evidence of chronic kidney disease.,negated_pre,shortness of breath; fever; chronic kidney disease; lymphadenopathy,shortness of breath; fever; chronic kidney disease
+NOTE-0141,hypothyroidism shows no improvement on current regimen. headache ongoing.,pseudo_negated,headache; chest pain; hypothyroidism; lymphadenopathy,
+NOTE-0182,Known diabetes mellitus. No dizziness on this admission. abdominal pain improving.,mixed,dizziness; abdominal pain; diabetes mellitus; bilateral infiltrates,
+NOTE-0161,Patient with atrial fibrillation and abdominal pain. Denies fatigue or lymphadenopathy.,mixed,abdominal pain; fatigue; atrial fibrillation; lymphadenopathy,
+NOTE-0036,"Patient with known COVID-19, presenting with new onset fatigue.",affirmed,fatigue; dizziness; COVID-19; elevated troponin,
+NOTE-0029,Assessment: atrial fibrillation with associated abdominal pain and shortness of breath.,affirmed,abdominal pain; shortness of breath; atrial fibrillation; ST depression,
+NOTE-0051,Patient denies headache and fever. atrial fibrillation well controlled.,negated_pre,headache; fever; atrial fibrillation; elevated troponin,headache; fever; atrial fibrillation
+NOTE-0047,Chief complaint: chest pain. Secondary concerns: dizziness. PMH: atrial fibrillation.,affirmed,chest pain; dizziness; atrial fibrillation; ST depression,
+NOTE-0171,Patient with pneumonia and shortness of breath. Denies fatigue or lymphadenopathy.,mixed,shortness of breath; fatigue; pneumonia; lymphadenopathy,
+NOTE-0111,chest pain not detected. ST depression is unlikely in this clinical context.,negated_post,chest pain; abdominal pain; anemia; ST depression,chest pain; abdominal pain; anemia
+NOTE-0165,Presents with dizziness and cough. No evidence of chronic kidney disease.,mixed,dizziness; cough; chronic kidney disease; lymphadenopathy,
+NOTE-0074,Absence of chest pain. No evidence of hypothyroidism.,negated_pre,chest pain; abdominal pain; hypothyroidism; lymphadenopathy,chest pain; abdominal pain; hypothyroidism
+NOTE-0191,No fatigue. diabetes mellitus active. headache well managed.,mixed,fatigue; headache; diabetes mellitus; elevated troponin,
+NOTE-0027,Assessment: anemia with associated headache and chest pain.,affirmed,headache; chest pain; anemia; consolidation,
+NOTE-0067,Negative for fever. Without palpitations. pneumonia not identified.,negated_pre,fever; palpitations; pneumonia; lymphadenopathy,fever; palpitations; pneumonia
+NOTE-0034,Admitted for chest pain. Workup reveals pleural effusion. Background of hypothyroidism.,affirmed,chest pain; abdominal pain; hypothyroidism; pleural effusion,
+NOTE-0108,fever not detected. consolidation is unlikely in this clinical context.,negated_post,fever; palpitations; heart failure; consolidation,fever; palpitations; heart failure
+NOTE-0014,"On review, nausea and lymphadenopathy consistent with pneumonia.",affirmed,nausea; shortness of breath; pneumonia; lymphadenopathy,
+NOTE-0116,shortness of breath and cough not identified. sepsis not observed at this visit.,negated_post,shortness of breath; cough; sepsis; elevated troponin,shortness of breath; cough; sepsis
+NOTE-0158,Known heart failure. No fatigue on this admission. cough improving.,mixed,fatigue; cough; heart failure; ST depression,
+NOTE-0192,Known anemia. No fever on this admission. palpitations improving.,mixed,fever; palpitations; anemia; elevated troponin,
+NOTE-0005,Patient complains of shortness of breath. Physical exam positive for ST depression.,affirmed,shortness of breath; abdominal pain; chronic kidney disease; ST depression,
+NOTE-0094,No nausea. diabetes mellitus stable on current medications.,negated_pre,nausea; headache; diabetes mellitus; lymphadenopathy,nausea; headache; diabetes mellitus
+NOTE-0139,No change in nausea following intervention. sepsis unchanged.,pseudo_negated,nausea; fever; sepsis; elevated troponin,
+NOTE-0188,Presents with nausea and headache. No evidence of diabetes mellitus.,mixed,nausea; headache; diabetes mellitus; pleural effusion,
+NOTE-0052,No headache. anemia stable on current medications.,negated_pre,headache; fatigue; anemia; ST depression,headache; fatigue; anemia
+NOTE-0104,fever and cough not identified. heart failure not observed at this visit.,negated_post,fever; cough; heart failure; elevated troponin,fever; cough; heart failure
+NOTE-0172,Patient with atrial fibrillation and chest pain. Denies fatigue or bilateral infiltrates.,mixed,chest pain; fatigue; atrial fibrillation; bilateral infiltrates,
+NOTE-0170,No palpitations. chronic kidney disease active. fever well managed.,mixed,palpitations; fever; chronic kidney disease; lymphadenopathy,
+NOTE-0003,Patient complains of fever. Physical exam positive for pleural effusion.,affirmed,fever; cough; diabetes mellitus; pleural effusion,
+NOTE-0128,Not responding to treatment for pneumonia. Consider escalation.,pseudo_negated,fatigue; dizziness; pneumonia; consolidation,
+NOTE-0009,Assessment: hypothyroidism with associated fever and abdominal pain.,affirmed,fever; abdominal pain; hypothyroidism; consolidation,
+NOTE-0017,"Patient with known heart failure, presenting with new onset nausea.",affirmed,nausea; fever; heart failure; consolidation,
+NOTE-0114,COVID-19 has been excluded based on recent investigations.,negated_post,shortness of breath; nausea; COVID-19; ST depression,shortness of breath; nausea; COVID-19
+NOTE-0041,"Patient with known heart failure, presenting with new onset fatigue.",affirmed,fatigue; abdominal pain; heart failure; bilateral infiltrates,
+NOTE-0072,Failed to reveal fever. Not chest pain. sepsis excluded.,negated_pre,fever; chest pain; sepsis; ST depression,fever; chest pain; sepsis
+NOTE-0103,shortness of breath was ruled out after extensive workup. heart failure stable.,negated_post,shortness of breath; nausea; heart failure; pleural effusion,shortness of breath; nausea; heart failure
+NOTE-0015,hypothyroidism confirmed on examination. palpitations reported since yesterday.,affirmed,palpitations; chest pain; hypothyroidism; lymphadenopathy,
+NOTE-0179,Patient with chronic kidney disease and chest pain. Denies nausea or lymphadenopathy.,mixed,chest pain; nausea; chronic kidney disease; lymphadenopathy,
+NOTE-0156,Absence of pleural effusion. heart failure confirmed. abdominal pain mild and self-limiting.,mixed,abdominal pain; chest pain; heart failure; pleural effusion,
+NOTE-0066,chronic kidney disease ruled out. No abdominal pain or fatigue at this time.,negated_pre,abdominal pain; fatigue; chronic kidney disease; lymphadenopathy,abdominal pain; fatigue; chronic kidney disease
+NOTE-0109,chest pain not detected. bilateral infiltrates is unlikely in this clinical context.,negated_post,chest pain; abdominal pain; hypothyroidism; bilateral infiltrates,chest pain; abdominal pain; hypothyroidism
+NOTE-0044,Patient complains of nausea. Physical exam positive for elevated troponin.,affirmed,nausea; dizziness; sepsis; elevated troponin,
+NOTE-0101,abdominal pain and dizziness not identified. atrial fibrillation not observed at this visit.,negated_post,abdominal pain; dizziness; atrial fibrillation; lymphadenopathy,abdominal pain; dizziness; atrial fibrillation
+NOTE-0184,Patient with chronic kidney disease and cough. Denies fatigue or bilateral infiltrates.,mixed,cough; fatigue; chronic kidney disease; bilateral infiltrates,
+NOTE-0181,Absence of bilateral infiltrates. pneumonia confirmed. fatigue mild and self-limiting.,mixed,fatigue; dizziness; pneumonia; bilateral infiltrates,
+NOTE-0065,No shortness of breath. pneumonia stable on current medications.,negated_pre,shortness of breath; headache; pneumonia; pleural effusion,shortness of breath; headache; pneumonia
+NOTE-0043,Patient complains of shortness of breath. Physical exam positive for lymphadenopathy.,affirmed,shortness of breath; cough; diabetes mellitus; lymphadenopathy,
+NOTE-0078,No fatigue. hypertension stable on current medications.,negated_pre,fatigue; headache; hypertension; ST depression,fatigue; headache; hypertension
+NOTE-0199,Presents with cough and shortness of breath. No evidence of anemia.,mixed,cough; shortness of breath; anemia; lymphadenopathy,
+NOTE-0189,No headache. pneumonia active. abdominal pain well managed.,mixed,headache; abdominal pain; pneumonia; lymphadenopathy,
+NOTE-0084,Patient denies shortness of breath and abdominal pain. COVID-19 well controlled.,negated_pre,shortness of breath; abdominal pain; COVID-19; ST depression,shortness of breath; abdominal pain; COVID-19
+NOTE-0058,Negative for cough. Without fatigue. sepsis not identified.,negated_pre,cough; fatigue; sepsis; consolidation,cough; fatigue; sepsis
+NOTE-0092,Patient denies fatigue and fever. sepsis well controlled.,negated_pre,fatigue; fever; sepsis; consolidation,fatigue; fever; sepsis
+NOTE-0076,No signs of chest pain. Free of palpitations. No ST depression on imaging.,negated_pre,chest pain; palpitations; hypertension; ST depression,chest pain; palpitations; hypertension
+NOTE-0025,Chief complaint: abdominal pain. Secondary concerns: fatigue. PMH: hypothyroidism.,affirmed,abdominal pain; fatigue; hypothyroidism; consolidation,
+NOTE-0016,"Patient with known sepsis, presenting with new onset chest pain.",affirmed,chest pain; abdominal pain; sepsis; ST depression,
+NOTE-0007,Admitted for shortness of breath. Workup reveals consolidation. Background of diabetes mellitus.,affirmed,shortness of breath; headache; diabetes mellitus; consolidation,
+NOTE-0137,No worsening of chronic kidney disease. Continue current management.,pseudo_negated,palpitations; cough; chronic kidney disease; consolidation,
+NOTE-0185,Patient with atrial fibrillation and fatigue. Denies fever or elevated troponin.,mixed,fatigue; fever; atrial fibrillation; elevated troponin,
+NOTE-0050,"Patient with known anemia, presenting with new onset chest pain.",affirmed,chest pain; dizziness; anemia; elevated troponin,
+NOTE-0164,Patient with diabetes mellitus and fatigue. Denies abdominal pain or consolidation.,mixed,fatigue; abdominal pain; diabetes mellitus; consolidation,
+NOTE-0134,No change in diabetes mellitus. chest pain persists despite treatment.,pseudo_negated,chest pain; nausea; diabetes mellitus; bilateral infiltrates,
+NOTE-0095,Absence of abdominal pain. No evidence of sepsis.,negated_pre,abdominal pain; fatigue; sepsis; ST depression,abdominal pain; fatigue; sepsis
+NOTE-0090,Negative for headache. Without nausea. COVID-19 not identified.,negated_pre,headache; nausea; COVID-19; elevated troponin,headache; nausea; COVID-19
+NOTE-0055,Negative for fever. Without headache. hypertension not identified.,negated_pre,fever; headache; hypertension; consolidation,fever; headache; hypertension
+NOTE-0110,sepsis has been excluded based on recent investigations.,negated_post,dizziness; palpitations; sepsis; bilateral infiltrates,dizziness; palpitations; sepsis
+NOTE-0045,Patient presents with cough and fever. History of sepsis noted.,affirmed,cough; fever; sepsis; lymphadenopathy,
+NOTE-0148,No worsening of hypothyroidism. Continue current management.,pseudo_negated,abdominal pain; fever; hypothyroidism; pleural effusion,
+NOTE-0186,Known atrial fibrillation. No dizziness on this admission. fatigue improving.,mixed,dizziness; fatigue; atrial fibrillation; bilateral infiltrates,
+NOTE-0146,Not responding to treatment for anemia. Consider escalation.,pseudo_negated,nausea; chest pain; anemia; pleural effusion,
+NOTE-0070,Negative for shortness of breath. Without headache. heart failure not identified.,negated_pre,shortness of breath; headache; heart failure; lymphadenopathy,shortness of breath; headache; heart failure
+NOTE-0174,Absence of consolidation. pneumonia confirmed. palpitations mild and self-limiting.,mixed,palpitations; dizziness; pneumonia; consolidation,
+NOTE-0145,No change in palpitations following intervention. COVID-19 unchanged.,pseudo_negated,palpitations; headache; COVID-19; consolidation,
+NOTE-0002,Admitted for cough. Workup reveals bilateral infiltrates. Background of diabetes mellitus.,affirmed,cough; palpitations; diabetes mellitus; bilateral infiltrates,
+NOTE-0193,Patient with COVID-19 and shortness of breath. Denies palpitations or bilateral infiltrates.,mixed,shortness of breath; palpitations; COVID-19; bilateral infiltrates,
+NOTE-0059,Negative for shortness of breath. Without fever. chronic kidney disease not identified.,negated_pre,shortness of breath; fever; chronic kidney disease; consolidation,shortness of breath; fever; chronic kidney disease
+NOTE-0152,History of anemia. No fatigue currently. headache reported.,mixed,fatigue; headache; anemia; bilateral infiltrates,
+NOTE-0162,Presents with cough and fever. No evidence of chronic kidney disease.,mixed,cough; fever; chronic kidney disease; ST depression,
+NOTE-0123,No worsening of anemia. Continue current management.,pseudo_negated,headache; chest pain; anemia; pleural effusion,
+NOTE-0100,No signs of nausea. Free of abdominal pain. No elevated troponin on imaging.,negated_pre,nausea; abdominal pain; anemia; elevated troponin,nausea; abdominal pain; anemia
+NOTE-0075,diabetes mellitus ruled out. No abdominal pain or fever at this time.,negated_pre,abdominal pain; fever; diabetes mellitus; consolidation,abdominal pain; fever; diabetes mellitus
+NOTE-0064,Patient denies abdominal pain and fatigue. atrial fibrillation well controlled.,negated_pre,abdominal pain; fatigue; atrial fibrillation; ST depression,abdominal pain; fatigue; atrial fibrillation
+NOTE-0031,"On review, dizziness and ST depression consistent with diabetes mellitus.",affirmed,dizziness; fever; diabetes mellitus; ST depression,
+NOTE-0080,Failed to reveal headache. Not chest pain. heart failure excluded.,negated_pre,headache; chest pain; heart failure; pleural effusion,headache; chest pain; heart failure
+NOTE-0166,Absence of bilateral infiltrates. atrial fibrillation confirmed. fever mild and self-limiting.,mixed,fever; shortness of breath; atrial fibrillation; bilateral infiltrates,
+NOTE-0079,Patient denies shortness of breath and cough. COVID-19 well controlled.,negated_pre,shortness of breath; cough; COVID-19; bilateral infiltrates,shortness of breath; cough; COVID-19
+NOTE-0011,"On review, palpitations and consolidation consistent with diabetes mellitus.",affirmed,palpitations; shortness of breath; diabetes mellitus; consolidation,
+NOTE-0023,atrial fibrillation confirmed on examination. fever reported since yesterday.,affirmed,fever; chest pain; atrial fibrillation; lymphadenopathy,
+NOTE-0176,Absence of lymphadenopathy. chronic kidney disease confirmed. shortness of breath mild and self-limiting.,mixed,shortness of breath; nausea; chronic kidney disease; lymphadenopathy,
+NOTE-0024,Admitted for headache. Workup reveals elevated troponin. Background of sepsis.,affirmed,headache; cough; sepsis; elevated troponin,
+NOTE-0178,Absence of consolidation. atrial fibrillation confirmed. chest pain mild and self-limiting.,mixed,chest pain; nausea; atrial fibrillation; consolidation,
+NOTE-0183,Patient with chronic kidney disease and headache. Denies nausea or ST depression.,mixed,headache; nausea; chronic kidney disease; ST depression,
+NOTE-0053,atrial fibrillation ruled out. No abdominal pain or dizziness at this time.,negated_pre,abdominal pain; dizziness; atrial fibrillation; pleural effusion,abdominal pain; dizziness; atrial fibrillation
+NOTE-0175,History of anemia. No fatigue currently. nausea reported.,mixed,fatigue; nausea; anemia; consolidation,
+NOTE-0032,Assessment: heart failure with associated shortness of breath and fever.,affirmed,shortness of breath; fever; heart failure; bilateral infiltrates,
+NOTE-0019,"On review, shortness of breath and lymphadenopathy consistent with sepsis.",affirmed,shortness of breath; abdominal pain; sepsis; lymphadenopathy,
+NOTE-0120,sepsis has been excluded based on recent investigations.,negated_post,fatigue; dizziness; sepsis; bilateral infiltrates,fatigue; dizziness; sepsis
+NOTE-0048,Chief complaint: shortness of breath. Secondary concerns: cough. PMH: anemia.,affirmed,shortness of breath; cough; anemia; bilateral infiltrates,
+NOTE-0046,"On review, cough and pleural effusion consistent with heart failure.",affirmed,cough; fatigue; heart failure; pleural effusion,
+NOTE-0196,Presents with cough and fever. No evidence of chronic kidney disease.,mixed,cough; fever; chronic kidney disease; pleural effusion,
+NOTE-0008,Patient complains of cough. Physical exam positive for bilateral infiltrates.,affirmed,cough; headache; COVID-19; bilateral infiltrates,
+NOTE-0136,diabetes mellitus shows no improvement on current regimen. cough ongoing.,pseudo_negated,cough; fatigue; diabetes mellitus; lymphadenopathy,
+NOTE-0042,Admitted for palpitations. Workup reveals elevated troponin. Background of heart failure.,affirmed,palpitations; dizziness; heart failure; elevated troponin,
+NOTE-0006,Patient presents with chest pain and dizziness. History of COVID-19 noted.,affirmed,chest pain; dizziness; COVID-19; ST depression,
+NOTE-0144,No change in heart failure. fatigue persists despite treatment.,pseudo_negated,fatigue; abdominal pain; heart failure; elevated troponin,
+NOTE-0155,History of COVID-19. No cough currently. fatigue reported.,mixed,cough; fatigue; COVID-19; consolidation,
+NOTE-0173,Patient with sepsis and chest pain. Denies fever or elevated troponin.,mixed,chest pain; fever; sepsis; elevated troponin,
+NOTE-0022,"On review, shortness of breath and elevated troponin consistent with hypothyroidism.",affirmed,shortness of breath; chest pain; hypothyroidism; elevated troponin,
+NOTE-0057,No abdominal pain. atrial fibrillation stable on current medications.,negated_pre,abdominal pain; cough; atrial fibrillation; consolidation,abdominal pain; cough; atrial fibrillation
+NOTE-0119,palpitations was ruled out after extensive workup. anemia stable.,negated_post,palpitations; headache; anemia; consolidation,palpitations; headache; anemia
+NOTE-0112,fatigue and palpitations not identified. anemia not observed at this visit.,negated_post,fatigue; palpitations; anemia; lymphadenopathy,fatigue; palpitations; anemia
+NOTE-0091,Negative for abdominal pain. Without cough. sepsis not identified.,negated_pre,abdominal pain; cough; sepsis; bilateral infiltrates,abdominal pain; cough; sepsis
+NOTE-0132,Not responding to treatment for anemia. Consider escalation.,pseudo_negated,cough; fatigue; anemia; lymphadenopathy,
+NOTE-0133,No worsening of chronic kidney disease. Continue current management.,pseudo_negated,nausea; chest pain; chronic kidney disease; bilateral infiltrates,
+NOTE-0013,Patient complains of fatigue. Physical exam positive for pleural effusion.,affirmed,fatigue; abdominal pain; COVID-19; pleural effusion,
+NOTE-0056,Negative for dizziness. Without palpitations. hypothyroidism not identified.,negated_pre,dizziness; palpitations; hypothyroidism; pleural effusion,dizziness; palpitations; hypothyroidism
+NOTE-0160,Absence of consolidation. pneumonia confirmed. abdominal pain mild and self-limiting.,mixed,abdominal pain; chest pain; pneumonia; consolidation,
+NOTE-0096,atrial fibrillation ruled out. No fatigue or palpitations at this time.,negated_pre,fatigue; palpitations; atrial fibrillation; pleural effusion,fatigue; palpitations; atrial fibrillation
+NOTE-0030,Admitted for abdominal pain. Workup reveals bilateral infiltrates. Background of hypertension.,affirmed,abdominal pain; palpitations; hypertension; bilateral infiltrates,
+NOTE-0143,Not responding to treatment for COVID-19. Consider escalation.,pseudo_negated,palpitations; fatigue; COVID-19; pleural effusion,
+NOTE-0118,headache and dizziness not identified. chronic kidney disease not observed at this visit.,negated_post,headache; dizziness; chronic kidney disease; lymphadenopathy,headache; dizziness; chronic kidney disease
+NOTE-0187,Presents with dizziness and cough. No evidence of anemia.,mixed,dizziness; cough; anemia; ST depression,
+NOTE-0081,Failed to reveal chest pain. Not dizziness. hypertension excluded.,negated_pre,chest pain; dizziness; hypertension; pleural effusion,chest pain; dizziness; hypertension
+NOTE-0061,Patient denies nausea and shortness of breath. pneumonia well controlled.,negated_pre,nausea; shortness of breath; pneumonia; elevated troponin,nausea; shortness of breath; pneumonia
+NOTE-0190,Presents with abdominal pain and fever. No evidence of anemia.,mixed,abdominal pain; fever; anemia; consolidation,
+NOTE-0153,Known hypothyroidism. No nausea on this admission. dizziness improving.,mixed,nausea; dizziness; hypothyroidism; ST depression,
+NOTE-0125,No change in fever following intervention. sepsis unchanged.,pseudo_negated,fever; chest pain; sepsis; pleural effusion,
+NOTE-0159,History of pneumonia. No nausea currently. chest pain reported.,mixed,nausea; chest pain; pneumonia; consolidation,
+NOTE-0157,Absence of bilateral infiltrates. chronic kidney disease confirmed. dizziness mild and self-limiting.,mixed,dizziness; fatigue; chronic kidney disease; bilateral infiltrates,
+NOTE-0150,anemia shows no improvement on current regimen. dizziness ongoing.,pseudo_negated,dizziness; abdominal pain; anemia; consolidation,
+NOTE-0021,Assessment: chronic kidney disease with associated palpitations and headache.,affirmed,palpitations; headache; chronic kidney disease; elevated troponin,
+NOTE-0102,fatigue was ruled out after extensive workup. chronic kidney disease stable.,negated_post,fatigue; palpitations; chronic kidney disease; ST depression,fatigue; palpitations; chronic kidney disease
+NOTE-0087,Failed to reveal fatigue. Not headache. hypothyroidism excluded.,negated_pre,fatigue; headache; hypothyroidism; elevated troponin,fatigue; headache; hypothyroidism
+NOTE-0068,No chest pain. diabetes mellitus stable on current medications.,negated_pre,chest pain; nausea; diabetes mellitus; consolidation,chest pain; nausea; diabetes mellitus
+NOTE-0200,No abdominal pain. sepsis active. fatigue well managed.,mixed,abdominal pain; fatigue; sepsis; elevated troponin,
+NOTE-0020,Chief complaint: chest pain. Secondary concerns: nausea. PMH: atrial fibrillation.,affirmed,chest pain; nausea; atrial fibrillation; pleural effusion,
+NOTE-0040,diabetes mellitus confirmed on examination. fever reported since yesterday.,affirmed,fever; headache; diabetes mellitus; bilateral infiltrates,
+NOTE-0105,dizziness was ruled out after extensive workup. chronic kidney disease stable.,negated_post,dizziness; headache; chronic kidney disease; pleural effusion,dizziness; headache; chronic kidney disease
+NOTE-0037,Chief complaint: cough. Secondary concerns: fatigue. PMH: heart failure.,affirmed,cough; fatigue; heart failure; consolidation,
+NOTE-0004,"Patient with known hypothyroidism, presenting with new onset abdominal pain.",affirmed,abdominal pain; fever; hypothyroidism; pleural effusion,
+NOTE-0168,Presents with palpitations and shortness of breath. No evidence of hypothyroidism.,mixed,palpitations; shortness of breath; hypothyroidism; elevated troponin,
+NOTE-0135,No change in sepsis. fatigue persists despite treatment.,pseudo_negated,fatigue; dizziness; sepsis; lymphadenopathy,
+NOTE-0180,Known diabetes mellitus. No fatigue on this admission. abdominal pain improving.,mixed,fatigue; abdominal pain; diabetes mellitus; elevated troponin,
+NOTE-0113,fatigue and abdominal pain not identified. diabetes mellitus not observed at this visit.,negated_post,fatigue; abdominal pain; diabetes mellitus; lymphadenopathy,fatigue; abdominal pain; diabetes mellitus
+NOTE-0026,COVID-19 confirmed on examination. abdominal pain reported since yesterday.,affirmed,abdominal pain; fatigue; COVID-19; consolidation,
+NOTE-0085,Failed to reveal shortness of breath. Not fatigue. hypertension excluded.,negated_pre,shortness of breath; fatigue; hypertension; lymphadenopathy,shortness of breath; fatigue; hypertension
+NOTE-0129,Not responding to treatment for hypertension. Consider escalation.,pseudo_negated,fever; palpitations; hypertension; ST depression,
+NOTE-0033,diabetes mellitus confirmed on examination. cough reported since yesterday.,affirmed,cough; abdominal pain; diabetes mellitus; bilateral infiltrates,
+NOTE-0010,Patient complains of cough. Physical exam positive for lymphadenopathy.,affirmed,cough; palpitations; pneumonia; lymphadenopathy,
+NOTE-0127,No worsening of COVID-19. Continue current management.,pseudo_negated,shortness of breath; abdominal pain; COVID-19; ST depression,
+NOTE-0177,History of hypothyroidism. No headache currently. cough reported.,mixed,headache; cough; hypothyroidism; pleural effusion,
+NOTE-0163,Presents with dizziness and abdominal pain. No evidence of COVID-19.,mixed,dizziness; abdominal pain; COVID-19; pleural effusion,
+NOTE-0098,Absence of headache. No evidence of hypertension.,negated_pre,headache; palpitations; hypertension; ST depression,headache; palpitations; hypertension
+NOTE-0122,No worsening of hypertension. Continue current management.,pseudo_negated,headache; abdominal pain; hypertension; elevated troponin,
+NOTE-0082,No signs of nausea. Free of dizziness. No ST depression on imaging.,negated_pre,nausea; dizziness; heart failure; ST depression,nausea; dizziness; heart failure
+NOTE-0012,"Patient with known heart failure, presenting with new onset fatigue.",affirmed,fatigue; cough; heart failure; consolidation,
+NOTE-0106,dizziness not detected. pleural effusion is unlikely in this clinical context.,negated_post,dizziness; headache; heart failure; pleural effusion,dizziness; headache; heart failure
+NOTE-0060,COVID-19 ruled out. No palpitations or abdominal pain at this time.,negated_pre,palpitations; abdominal pain; COVID-19; ST depression,palpitations; abdominal pain; COVID-19
+NOTE-0195,Known anemia. No chest pain on this admission. nausea improving.,mixed,chest pain; nausea; anemia; lymphadenopathy,
+NOTE-0147,No worsening of pneumonia. Continue current management.,pseudo_negated,fatigue; headache; pneumonia; bilateral infiltrates,
+NOTE-0062,Patient denies fatigue and abdominal pain. COVID-19 well controlled.,negated_pre,fatigue; abdominal pain; COVID-19; consolidation,fatigue; abdominal pain; COVID-19
+NOTE-0194,Presents with dizziness and fever. No evidence of heart failure.,mixed,dizziness; fever; heart failure; ST depression,
+NOTE-0083,Patient denies cough and dizziness. hypertension well controlled.,negated_pre,cough; dizziness; hypertension; elevated troponin,cough; dizziness; hypertension
+NOTE-0198,Known heart failure. No headache on this admission. cough improving.,mixed,headache; cough; heart failure; consolidation,
+NOTE-0097,chronic kidney disease ruled out. No headache or chest pain at this time.,negated_pre,headache; chest pain; chronic kidney disease; bilateral infiltrates,headache; chest pain; chronic kidney disease
+NOTE-0140,No change in anemia. headache persists despite treatment.,pseudo_negated,headache; nausea; anemia; lymphadenopathy,
+NOTE-0197,Absence of consolidation. hypothyroidism confirmed. chest pain mild and self-limiting.,mixed,chest pain; nausea; hypothyroidism; consolidation,
+NOTE-0086,Patient denies headache and nausea. pneumonia well controlled.,negated_pre,headache; nausea; pneumonia; consolidation,headache; nausea; pneumonia
+NOTE-0089,Absence of chest pain. No evidence of hypertension.,negated_pre,chest pain; nausea; hypertension; consolidation,chest pain; nausea; hypertension
+NOTE-0124,No change in abdominal pain following intervention. sepsis unchanged.,pseudo_negated,abdominal pain; fever; sepsis; bilateral infiltrates,
+NOTE-0138,No worsening of COVID-19. Continue current management.,pseudo_negated,abdominal pain; headache; COVID-19; consolidation,
+NOTE-0115,chest pain was ruled out after extensive workup. heart failure stable.,negated_post,chest pain; shortness of breath; heart failure; elevated troponin,chest pain; shortness of breath; heart failure
+NOTE-0039,"Patient with known hypertension, presenting with new onset fever.",affirmed,fever; chest pain; hypertension; pleural effusion,
+NOTE-0126,Not responding to treatment for pneumonia. Consider escalation.,pseudo_negated,chest pain; fever; pneumonia; elevated troponin,
+NOTE-0169,Presents with dizziness and fatigue. No evidence of chronic kidney disease.,mixed,dizziness; fatigue; chronic kidney disease; elevated troponin,
+NOTE-0149,No change in anemia. shortness of breath persists despite treatment.,pseudo_negated,shortness of breath; dizziness; anemia; bilateral infiltrates,
+NOTE-0151,Patient with sepsis and fatigue. Denies shortness of breath or lymphadenopathy.,mixed,fatigue; shortness of breath; sepsis; lymphadenopathy,
+NOTE-0077,Negative for abdominal pain. Without chest pain. sepsis not identified.,negated_pre,abdominal pain; chest pain; sepsis; pleural effusion,abdominal pain; chest pain; sepsis
+NOTE-0073,No fever. atrial fibrillation stable on current medications.,negated_pre,fever; headache; atrial fibrillation; lymphadenopathy,fever; headache; atrial fibrillation
+NOTE-0001,heart failure confirmed on examination. fever reported since yesterday.,affirmed,fever; nausea; heart failure; pleural effusion,
+NOTE-0069,No signs of abdominal pain. Free of chest pain. No ST depression on imaging.,negated_pre,abdominal pain; chest pain; pneumonia; ST depression,abdominal pain; chest pain; pneumonia
+NOTE-0130,hypertension shows no improvement on current regimen. cough ongoing.,pseudo_negated,cough; fever; hypertension; pleural effusion,
+NOTE-0088,No signs of abdominal pain. Free of nausea. No consolidation on imaging.,negated_pre,abdominal pain; nausea; hypertension; consolidation,abdominal pain; nausea; hypertension
+NOTE-0107,cough was ruled out after extensive workup. heart failure stable.,negated_post,cough; dizziness; heart failure; pleural effusion,cough; dizziness; heart failure
+NOTE-0071,No signs of fatigue. Free of palpitations. No ST depression on imaging.,negated_pre,fatigue; palpitations; anemia; ST depression,fatigue; palpitations; anemia
+NOTE-0018,"On review, headache and pleural effusion consistent with diabetes mellitus.",affirmed,headache; fatigue; diabetes mellitus; pleural effusion,
+NOTE-0035,Assessment: heart failure with associated abdominal pain and headache.,affirmed,abdominal pain; headache; heart failure; bilateral infiltrates,
+NOTE-0131,heart failure shows no improvement on current regimen. fever ongoing.,pseudo_negated,fever; shortness of breath; heart failure; pleural effusion,
+NOTE-0154,No dizziness. pneumonia active. fatigue well managed.,mixed,dizziness; fatigue; pneumonia; ST depression,
+NOTE-0049,hypertension confirmed on examination. fever reported since yesterday.,affirmed,fever; palpitations; hypertension; consolidation,
+NOTE-0099,Absence of shortness of breath. No evidence of chronic kidney disease.,negated_pre,shortness of breath; dizziness; chronic kidney disease; bilateral infiltrates,shortness of breath; dizziness; chronic kidney disease
+NOTE-0038,"On review, fever and bilateral infiltrates consistent with heart failure.",affirmed,fever; palpitations; heart failure; bilateral infiltrates,
+NOTE-0142,No worsening of anemia. Continue current management.,pseudo_negated,palpitations; abdominal pain; anemia; elevated troponin,
+NOTE-0117,sepsis has been excluded based on recent investigations.,negated_post,abdominal pain; dizziness; sepsis; consolidation,abdominal pain; dizziness; sepsis
+NOTE-0063,No dizziness. diabetes mellitus stable on current medications.,negated_pre,dizziness; cough; diabetes mellitus; bilateral infiltrates,dizziness; cough; diabetes mellitus
+NOTE-0121,No change in palpitations following intervention. anemia unchanged.,pseudo_negated,palpitations; shortness of breath; anemia; pleural effusion,

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedInsight AI Dashboard</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gray: {
+              850: '#1f2937',
+              900: '#111827',
+              950: '#030712',
+            },
+            primary: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Framer Motion -->
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+  <style>
+    body {
+      background-color: #030712;
+      color: #f3f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    .glass-panel {
+      background: rgba(31, 41, 55, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 0.75rem;
+    }
+    
+    /* Entity highlighting styles */
+    .entity-affirmed { background-color: rgba(34, 197, 94, 0.15); border-bottom: 2px solid #22c55e; color: #4ade80; }
+    .entity-negated { background-color: rgba(239, 68, 68, 0.15); border-bottom: 2px solid #ef4444; color: #f87171; }
+    .entity-historical { background-color: rgba(234, 179, 8, 0.15); border-bottom: 2px solid #eab308; color: #facc15; }
+    .entity-hypothetical { background-color: rgba(59, 130, 246, 0.15); border-bottom: 2px solid #3b82f6; color: #60a5fa; }
+    
+    .entity-hover:hover {
+      filter: brightness(1.2);
+      cursor: pointer;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #374151; 
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4b5563; 
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    // API Base URL - Configurable depending on backend port
+    const API_URL = "http://127.0.0.1:8000";
+
+    // Reusable Icons 
+    const Activity = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>;
+    const BrainCircuit = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08 2.5 2.5 0 0 0 4.91.05L12 20V4.5Z"/><path d="M16 8V5c0-1.1.9-2 2-2"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M20.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z"/><path d="M16.5 13a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z"/><path d="M20.5 21a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z"/><path d="M18.5 3a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0Z"/></svg>;
+    const SearchIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
+    const Loader = () => <motion.svg animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></motion.svg>;
+    const FileWarning = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="16"></line><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>;
+
+    function App() {
+      const [activeTab, setActiveTab] = useState("analyzer");
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          {/* Header */}
+          <header className="glass-panel mx-4 mt-4 px-6 py-4 flex items-center justify-between z-10 sticky top-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-primary-500/20 rounded-lg text-primary-400">
+                <BrainCircuit />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+                  MedInsight AI
+                </h1>
+                <p className="text-xs text-gray-400 font-medium">Clinical NLP & Topic Intelligence</p>
+              </div>
+            </div>
+            
+            <nav className="flex items-center gap-2 bg-gray-900/50 p-1 rounded-lg border border-gray-800">
+              <button 
+                onClick={() => setActiveTab("analyzer")}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 ${activeTab === 'analyzer' ? 'bg-gray-800 text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
+              >
+                Text Analyzer
+              </button>
+              <button 
+                onClick={() => setActiveTab("topics")}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all duration-300 ${activeTab === 'topics' ? 'bg-gray-800 text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
+              >
+                Topic Discovery
+              </button>
+            </nav>
+          </header>
+
+          {/* Main Content Area */}
+          <main className="flex-1 p-4 relative z-0">
+            <AnimatePresence mode="wait">
+              {activeTab === "analyzer" ? (
+                <motion.div 
+                  key="analyzer"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="h-full"
+                >
+                  <TextAnalyzer />
+                </motion.div>
+              ) : (
+                <motion.div 
+                  key="topics"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="h-full"
+                >
+                  <TopicIntelligence />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </main>
+        </div>
+      );
+    }
+
+    // --- Component: TextAnalyzer ---
+    function TextAnalyzer() {
+      const [text, setText] = useState("Patient presents with severe chest pain and fever. No history of hypertension. Family history of diabetes. Dyspnea was ruled out. Currently taking aspirin. No change in tachycardia.");
+      const [loading, setLoading] = useState(false);
+      const [entities, setEntities] = useState([]);
+      const [selectedEntity, setSelectedEntity] = useState(null);
+      const [stats, setStats] = useState({ total: 0, negated: 0, affirmed: 0, historical: 0, hypothetical: 0 });
+      const [useBert, setUseBert] = useState(false);
+      
+      const debounceTimerRef = useRef(null);
+
+      // Perform NLP analysis
+      const analyzeText = async (t, bert) => {
+        if (!t.trim()) {
+          setEntities([]);
+          setStats({ total: 0, negated: 0, affirmed: 0, historical: 0, hypothetical: 0 });
+          return;
+        }
+        
+        setLoading(true);
+        try {
+          const res = await fetch(`${API_URL}/ner`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: t, use_bert: bert })
+          });
+          
+          if (res.ok) {
+            const data = await res.json();
+            setEntities(data.entities || []);
+            
+            // Calculate stats
+            const counts = { total: data.entities.length, negated: 0, affirmed: 0, historical: 0, hypothetical: 0 };
+            data.entities.forEach(e => {
+              if (counts[e.negation] !== undefined) counts[e.negation]++;
+            });
+            setStats(counts);
+            
+            // Re-select entity if it was selected and still exists
+            if (selectedEntity) {
+              const stillExists = data.entities.find(e => e.start_char === selectedEntity.start_char);
+              if (stillExists) setSelectedEntity(stillExists);
+              else setSelectedEntity(null);
+            }
+          }
+        } catch (err) {
+          console.error("Analysis failed:", err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      // Debounced real-time analysis
+      useEffect(() => {
+        if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+        
+        debounceTimerRef.current = setTimeout(() => {
+          analyzeText(text, useBert);
+        }, 500); 
+        
+        return () => clearTimeout(debounceTimerRef.current);
+      }, [text, useBert]);
+
+      // Render highlighted text
+      const renderHighlightedText = () => {
+        if (!entities || !entities.length) return <div className="p-4 whitespace-pre-wrap">{text}</div>;
+        
+        const sortedEntities = [...entities].sort((a, b) => a.start_char - b.start_char);
+        let cursor = 0;
+        const elements = [];
+        
+        sortedEntities.forEach((ent, i) => {
+          // Add unhighlighted text before entity
+          if (cursor < ent.start_char) {
+            elements.push(<span key={`text-${cursor}`}>{text.substring(cursor, ent.start_char)}</span>);
+          }
+          
+          // Determine color class based on negation status
+          const colorClass = `entity-${ent.negation}`;
+          const isSelected = selectedEntity && selectedEntity.start_char === ent.start_char;
+          
+          const badgeClass = isSelected ? "ring-2 ring-white z-10 relative" : "";
+          
+          elements.push(
+            <span 
+              key={`ent-${i}-${ent.start_char}`}
+              className={`${colorClass} px-1 mx-0.5 rounded ${badgeClass} entity-hover transition-colors font-medium`}
+              onClick={() => setSelectedEntity(ent)}
+            >
+              {text.substring(ent.start_char, ent.end_char)}
+            </span>
+          );
+          
+          cursor = ent.end_char;
+        });
+        
+        // Add remaining text
+        if (cursor < text.length) {
+          elements.push(<span key={`text-${cursor}`}>{text.substring(cursor)}</span>);
+        }
+        
+        return <div className="p-4 whitespace-pre-wrap leading-relaxed text-lg" style={{ lineHeight: '1.8' }}>{elements}</div>;
+      };
+
+      return (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-100px)]">
+          {/* Left Column: Input and Stats */}
+          <div className="lg:col-span-2 flex flex-col gap-6">
+            
+            {/* Input Area */}
+            <div className="glass-panel flex-1 flex flex-col overflow-hidden transition-all duration-300 hover:border-gray-600">
+              <div className="border-b border-gray-800 p-3 flex justify-between items-center bg-gray-900/40">
+                <div className="flex items-center gap-2 text-sm font-medium text-gray-300">
+                  <Activity /> Live Clinical Input
+                </div>
+                <div className="flex items-center gap-4">
+                  {loading && <div className="text-primary-400"><Loader /></div>}
+                  <label className="flex items-center gap-2 text-xs cursor-pointer group">
+                    <div className={`relative w-8 h-4 rounded-full transition-colors ${useBert ? 'bg-primary-500' : 'bg-gray-700'}`}>
+                      <div className={`absolute top-0.5 left-0.5 bg-white w-3 h-3 rounded-full transition-transform border border-gray-400 ${useBert ? 'translate-x-4' : 'translate-x-0'}`}></div>
+                    </div>
+                    <input type="checkbox" className="hidden" checked={useBert} onChange={(e) => setUseBert(e.target.checked)} />
+                    <span className="group-hover:text-white transition-colors">Use ClinicalBERT</span>
+                  </label>
+                </div>
+              </div>
+              <textarea
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                className="flex-1 w-full bg-transparent p-4 outline-none resize-none text-gray-300 text-lg leading-relaxed font-mono"
+                placeholder="Type or paste clinical notes here..."
+              ></textarea>
+            </div>
+            
+            {/* Analyzer Visualization Panel */}
+            <div className="glass-panel h-64 overflow-auto flex flex-col">
+              <div className="sticky top-0 bg-gray-900/90 backdrop-blur-md border-b border-gray-800 p-2 px-4 z-10 flex justify-between items-center text-xs font-semibold text-gray-400">
+                <span>Extracted Concepts</span>
+                <div className="flex gap-4">
+                  <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-green-500"></div> Affirmed ({stats.affirmed})</span>
+                  <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-500"></div> Negated ({stats.negated})</span>
+                  <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-yellow-500"></div> Historical ({stats.historical})</span>
+                  <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500"></div> Hypothetical ({stats.hypothetical})</span>
+                </div>
+              </div>
+              <div className="relative p-2">
+                {renderHighlightedText()}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Explainability Panel */}
+          <div className="glass-panel flex flex-col h-full overflow-hidden">
+            <div className="border-b border-gray-800 p-4 shrink-0 bg-gray-900/40">
+              <h2 className="font-semibold text-gray-100 flex items-center gap-2">
+                <SearchIcon /> Explainability Engine
+              </h2>
+            </div>
+            
+            <div className="flex-1 overflow-auto p-4 flex flex-col gap-3 relative">
+              <AnimatePresence mode="popLayout">
+                {!selectedEntity ? (
+                  <motion.div 
+                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                    className="absolute inset-0 flex flex-col items-center justify-center text-gray-500 p-8 text-center"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center mb-4">
+                      <SearchIcon />
+                    </div>
+                    <p>Click on any highlighted entity in the text panel to see the engine's reasoning.</p>
+                  </motion.div>
+                ) : (
+                  <motion.div 
+                    key={selectedEntity.start_char}
+                    initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}
+                    transition={{ type: "spring", bounce: 0.4 }}
+                    className="flex flex-col gap-4"
+                  >
+                    <div className="p-4 rounded-lg bg-gray-800 border border-gray-700 shadow-xl relative overflow-hidden">
+                      {/* Status Background Glow */}
+                      <div className={`absolute -top-10 -right-10 w-32 h-32 blur-3xl opacity-20 rounded-full
+                        ${selectedEntity.negation === 'affirmed' ? 'bg-green-500' : 
+                          selectedEntity.negation === 'negated' ? 'bg-red-500' : 
+                          selectedEntity.negation === 'historical' ? 'bg-yellow-500' : 'bg-blue-500'}`}
+                      ></div>
+                      
+                      <div className="text-xs font-semibold tracking-wider uppercase text-gray-400 mb-1">Entity</div>
+                      <div className="text-2xl font-bold bg-white bg-clip-text text-transparent capitalize">{selectedEntity.text}</div>
+                      
+                      <div className="mt-4 grid grid-cols-2 gap-4">
+                        <div>
+                          <div className="text-xs text-gray-400">Classification</div>
+                          <div className={`font-mono mt-1 px-2 py-0.5 rounded text-xs inline-block capitalize
+                            ${selectedEntity.negation === 'affirmed' ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 
+                              selectedEntity.negation === 'negated' ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 
+                              selectedEntity.negation === 'historical' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' : 
+                              'bg-blue-500/20 text-blue-400 border border-blue-500/30'}`}
+                          >
+                            {selectedEntity.negation}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-xs text-gray-400">Entity Type</div>
+                          <div className="font-mono mt-1 text-gray-300 capitalize">{selectedEntity.entity_type}</div>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-4 grid grid-cols-2 gap-4 pt-3 border-t border-gray-700/50">
+                        <div>
+                          <div className="text-[10px] uppercase tracking-wider text-gray-500">Extraction Confidence</div>
+                          <div className="font-mono text-sm mt-1 text-gray-300">
+                             {selectedEntity.confidence === 1.0 ? '100% (Rule-Based)' : `${(selectedEntity.confidence * 100).toFixed(1)}% (Model)`}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {selectedEntity.negex_window && (
+                      <div className="p-4 rounded-lg bg-gray-900/50 border border-gray-800 shadow-xl">
+                        <div className="text-xs font-semibold tracking-wider uppercase text-gray-400 mb-3 flex justify-between">
+                          <span>NegEx Context Window</span>
+                        </div>
+                        
+                        <div className="text-sm text-gray-300 leading-relaxed font-mono p-3 bg-black/40 rounded italic border-l-2 border-gray-700">
+                          {selectedEntity.negex_window}
+                        </div>
+                        
+                        {selectedEntity.negation_trigger && (
+                          <div className="mt-4 pt-4 border-t border-gray-800">
+                            <div className="text-xs text-gray-400 mb-1">Trigger Detected</div>
+                            <div className="inline-flex items-center gap-2 bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-1 rounded w-fit">
+                              <span className="font-bold underline decoration-red-500/50 underline-offset-2">"{selectedEntity.negation_trigger}"</span>
+                            </div>
+                            <p className="text-xs text-gray-500 mt-2">
+                              This trigger altered the state of the entity from Affirmed to {selectedEntity.negation}.
+                            </p>
+                          </div>
+                        )}
+                        
+                        {selectedEntity.negation === 'affirmed' && !selectedEntity.negation_trigger && (
+                          <div className="mt-4 pt-4 border-t border-gray-800">
+                            <p className="text-xs text-green-500/80">
+                              <span className="font-semibold text-green-400">✔ Default State (Affirmed):</span> No preceding or proceeding terminologies modified this entity's context. NegEx rule engine successfully validated its local scope bounds.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+            
+            {/* Risk Indicator Panel */}
+            {selectedEntity && selectedEntity.negation === 'affirmed' && selectedEntity.entity_type === 'condition' && (
+              <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="p-4 bg-orange-500/10 border-t border-orange-500/20 shrink-0">
+                <div className="flex items-start gap-3">
+                  <div className="text-orange-400 mt-0.5"><FileWarning /></div>
+                  <div>
+                    <h4 className="text-orange-400 text-sm font-bold">Active Condition Alert</h4>
+                    <p className="text-orange-400/80 text-xs mt-1">This condition is recorded as actively affirmed in the patient. Consideration required for clinical summarization.</p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </div>
+      );
+    }
+    
+    // --- Component: TopicIntelligence ---
+    function TopicIntelligence() {
+      const [loading, setLoading] = useState(true);
+      const [data, setData] = useState({ emerging_topics: [], historical_topics: [], insights: [] });
+      const [error, setError] = useState(null);
+
+      useEffect(() => {
+        const fetchTrends = async () => {
+          try {
+            const res = await fetch(`${API_URL}/trends`, { method: "GET" });
+            if (res.ok) {
+              const result = await res.json();
+              setData(result);
+            } else {
+              setError("Failed to fetch trends data.");
+            }
+          } catch(e) {
+            console.error(e);
+            setError("Could not connect to the Intelligence Engine. Backend might be restarting.");
+          } finally {
+            setLoading(false);
+          }
+        };
+        fetchTrends();
+      }, []);
+
+      const PremiumTopicCard = ({ topic, isEmerging, delay }) => (
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: delay * 0.1 }}
+          className={`relative overflow-hidden rounded-xl p-5 border backdrop-blur-md shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]
+            ${isEmerging 
+              ? 'bg-gradient-to-br from-indigo-900/40 to-purple-900/20 border-purple-500/30 ring-1 ring-inset ring-purple-500/10' 
+              : 'bg-gradient-to-br from-gray-800/80 to-gray-900/80 border-gray-700/50'}`}
+        >
+          {isEmerging && <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>}
+          
+          <div className="flex justify-between items-start mb-3 relative z-10">
+            <h3 className={`text-xl font-bold tracking-tight capitalize ${isEmerging ? 'text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300' : 'text-gray-100'}`}>
+              {topic.name}
+            </h3>
+            {isEmerging && (
+              <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold bg-purple-500/20 text-purple-300 px-2 py-1 rounded-full border border-purple-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Emerging
+              </span>
+            )}
+          </div>
+          
+          <div className="flex flex-wrap gap-2 relative z-10 mt-4">
+            {topic.keywords.map((kw, idx) => (
+              <span key={idx} className={`text-xs px-2.5 py-1 rounded-md font-mono border 
+                ${isEmerging 
+                  ? 'bg-purple-950/40 text-purple-200 border-purple-700/50' 
+                  : 'bg-gray-800 text-gray-300 border-gray-700'}`}>
+                {kw}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+      );
+
+      const renderFormattedInsight = (text) => {
+        // Simple formatter to bold parts between ** 
+        const parts = text.split(/(\*\*.*?\*\*)/g);
+        return parts.map((part, i) => {
+          if (part.startsWith('**') && part.endsWith('**')) {
+            return <strong key={i} className="font-bold border-b border-current pb-0.5">{part.slice(2, -2)}</strong>;
+          }
+          return <span key={i}>{part}</span>;
+        });
+      };
+
+      return (
+        <div className="flex flex-col h-[calc(100vh-100px)] overflow-hidden gap-6">
+          
+          {/* Top Insights Panel */}
+          <div className="glass-panel p-6 shrink-0 relative overflow-hidden bg-gradient-to-r from-gray-900/90 to-blue-950/40 border-blue-900/30">
+            <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-blue-400 to-purple-500"></div>
+            <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-4">
+              <BrainCircuit /> Automated Research Insights
+            </h2>
+            
+            {loading ? (
+              <div className="flex items-center gap-3 text-blue-400"><Loader /> Formulating insights...</div>
+            ) : error ? (
+              <div className="text-red-400">{error}</div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.insights.map((insight, i) => {
+                   const isFire = insight.includes("🔥");
+                   return (
+                     <motion.div 
+                       initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.1 }}
+                       key={i} 
+                       className={`p-4 rounded-xl border backdrop-blur-sm text-sm leading-relaxed shadow-lg
+                         ${isFire ? 'bg-orange-500/10 border-orange-500/20 text-orange-200' : 'bg-blue-500/10 border-blue-500/20 text-blue-200'}`}
+                     >
+                       {renderFormattedInsight(insight)}
+                     </motion.div>
+                   );
+                })}
+              </div>
+            )}
+          </div>
+          
+          {/* Bottom Split View */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 overflow-hidden">
+            
+            {/* Left: Emerging */}
+            <div className="glass-panel flex flex-col overflow-hidden">
+               <div className="p-4 border-b border-gray-800 bg-gray-900/50 flex justify-between items-center">
+                 <h2 className="font-bold text-gray-100 flex items-center gap-2">
+                   <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+                   Emerging Research Topics
+                 </h2>
+               </div>
+               <div className="flex-1 overflow-auto p-5 grid grid-cols-1 gap-4">
+                  {loading && <div className="text-center py-10 text-gray-500 flex justify-center"><Loader /></div>}
+                  {data.emerging_topics.map((t, i) => <PremiumTopicCard key={t.id} topic={t} isEmerging={true} delay={i} />)}
+                  {!loading && data.emerging_topics.length === 0 && <div className="text-center py-10 text-gray-500">No emerging topics detected.</div>}
+               </div>
+            </div>
+            
+            {/* Right: Historical */}
+            <div className="glass-panel flex flex-col overflow-hidden">
+               <div className="p-4 border-b border-gray-800 bg-gray-900/50 flex justify-between items-center">
+                 <h2 className="font-bold text-gray-100 flex items-center gap-2">
+                   <SearchIcon />
+                   Established Knowledge Base
+                 </h2>
+               </div>
+               <div className="flex-1 overflow-auto p-5 grid grid-cols-1 gap-4">
+                  {loading && <div className="text-center py-10 text-gray-500 flex justify-center"><Loader /></div>}
+                  {data.historical_topics.map((t, i) => <PremiumTopicCard key={t.id} topic={t} isEmerging={false} delay={i} />)}
+                  {!loading && data.historical_topics.length === 0 && <div className="text-center py-10 text-gray-500">No established topics mapped.</div>}
+               </div>
+             </div>
+             
+          </div>
+
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

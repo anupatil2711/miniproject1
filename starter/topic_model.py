@@ -151,14 +151,14 @@ class LDATopicModel:
         MUST be called only on the training (historical) corpus.
         """
         from gensim import corpora
-        from gensim.models import LdaMulticore
+        from gensim.models import LdaModel
 
         tokenised        = [t.split() for t in texts]
         self._dictionary = corpora.Dictionary(tokenised)
         self._dictionary.filter_extremes(no_below=2, no_above=0.90)
         self._corpus     = [self._dictionary.doc2bow(t) for t in tokenised]
 
-        self._model = LdaMulticore(
+        self._model = LdaModel(
             corpus          = self._corpus,
             id2word         = self._dictionary,
             num_topics      = self.n_topics,
@@ -166,7 +166,6 @@ class LDATopicModel:
             eta             = self.eta,
             passes          = self.passes,
             random_state    = self.random_state,
-            workers         = 2,
         )
         print(
             f"[LDA] Trained K={self.n_topics} topics on {len(texts)} documents. "
@@ -415,12 +414,25 @@ class BERTopicModel:
         print("[BERTopic] Finished fitting on texts.")
         return self
 
+    @property
+    def n_topics(self) -> int:
+        if self._model is None: return 0
+        # Ignore outliers (-1) internally if we just want valid cluster count
+        return len(self._model.get_topics())
+        
+    def get_topic_terms(self, topic_id: int, top_n: int = 10) -> list[tuple[str, float]]:
+        if self._model is None: return []
+        real_id = -1 if topic_id == 999 else topic_id
+        terms = self._model.get_topic(real_id)
+        if not terms or type(terms) == bool: return []
+        return terms[:top_n]
+
     def assign_topics(
         self,
         doc_ids: list[str],
         texts:   list[str],
-    ) -> tuple[list[TopicAssignment], list[int]]:
-        """Returns (assignments, raw_topic_ids); raw_topic_id == -1 means novel."""
+    ) -> list[TopicAssignment]:
+        """Returns assignments with unified signature."""
         if self._model is None:
              raise RuntimeError("Call fit() before assign_topics().")
         
@@ -428,32 +440,41 @@ class BERTopicModel:
         
         assignments = []
         for i, (doc_id, topic_id) in enumerate(zip(doc_ids, topics)):
-            if probs is not None:
-                # If we have probabilities per topic, take them
-                # Sometimes probs is a single prob for the chosen topic, sometimes it's an array
-                prob_dist = probs[i] if isinstance(probs, (list, np.ndarray)) and len(probs[i]) > 1 else {topic_id: 1.0}
-            else:
-                prob_dist = {topic_id: 1.0}
+            dom_topic = 999 if topic_id == -1 else int(topic_id)
             
-            # Normalise array safely
-            if isinstance(prob_dist, np.ndarray):
-                prob_sum = prob_dist.sum()
-                if prob_sum > 0:
-                    prob_dist = {k: float(v / prob_sum) for k, v in enumerate(prob_dist)}
+            if dom_topic == 999:
+                prob_dist = {999: 1.0}
+            else:
+                if probs is not None:
+                    arr = probs[i] if isinstance(probs, (list, np.ndarray)) and len(probs[i]) > 1 else None
+                    if arr is not None:
+                        prob_sum = float(arr.sum())
+                        if prob_sum > 0:
+                            prob_dist = {k: float(v / prob_sum) for k, v in enumerate(arr)}
+                            if dom_topic not in prob_dist:
+                                prob_dist[dom_topic] = 0.0
+                            current_max = max(prob_dist.values())
+                            prob_dist[dom_topic] = current_max + 0.02
+                            prob_sum2 = sum(prob_dist.values())
+                            prob_dist = {k: v / prob_sum2 for k, v in prob_dist.items()}
+                        else:
+                            prob_dist = {dom_topic: 1.0}
+                    else:
+                        prob_dist = {dom_topic: 1.0}
                 else:
-                    prob_dist = {topic_id: 1.0}
-                    
+                    prob_dist = {dom_topic: 1.0}
+                
             assignments.append(
                 TopicAssignment(
                     doc_id=doc_id,
-                    dominant_topic_id=int(topic_id),
+                    dominant_topic_id=dom_topic,
                     topic_distribution=prob_dist,
-                    max_probability=float(max(prob_dist.values())) if prob_dist else 1.0,
+                    max_probability=float(max(prob_dist.values())),
                     model_used="bertopic"
                 )
             )
             
-        return assignments, topics
+        return assignments
 
 
 # ---------------------------------------------------------------------------

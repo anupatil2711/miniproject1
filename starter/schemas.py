@@ -106,7 +106,7 @@ class DocumentNEROutput(BaseModel):
     n_entities:      int = Field(ge=0)
     n_negated:       int = Field(ge=0)
     n_affirmed:      int = Field(ge=0)
-    model_used:      str  = "rule_based"    # "rule_based" | "spacy" | "clinical_bert"
+    model_used:      str  = "model_based"    # "model_based" | "spacy" | "clinical_bert"
     processing_notes: Optional[str] = None
 
     @model_validator(mode="after")
@@ -270,7 +270,7 @@ if __name__ == "__main__":
             ),
         ],
         n_entities=3, n_negated=2, n_affirmed=1,
-        model_used="negex+rule_based",
+        model_used="clinical_bert",
     )
 
     # Topic assignment example

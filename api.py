@@ -3,11 +3,11 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
 
-from starter.negex import NegExProcessor
-from starter.ner import GazetteerNER, ClinicalBERTNER
+from starter.negex import MLNegationDetector
+from starter.ner import ClinicalBERTNER
 from starter.topic_model import LDATopicModel, BERTopicModel, detect_new_topics, preprocess_for_topics
 from starter.schemas import DocumentNEROutput, TopicAssignment, TopicDescriptor, NewTopicAlert
-from starter.intelligence_engine import TopicComparisonEngine
+from starter.intelligence_engine import UnifiedTopicEngine
 
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -26,43 +26,42 @@ if os.path.isdir("frontend"):
     app.mount("/app", StaticFiles(directory="frontend"), name="frontend")
 
 # --- Global Models ---
-# We instantiate models here so they are loaded once.
-print("Loading NER models...")
-gazetteer_ner = GazetteerNER()
-# Optional: Load ClinicalBERT. Depending on resources, this might be skipped or loaded on-demand.
+print("Loading NER & Negation ML Models...")
+
+ml_negation = MLNegationDetector()
 try:
-    bert_ner = ClinicalBERTNER()
-    bert_ner.load()
+    ml_negation.load()
+except Exception as e:
+    print(f"Failed to load MLNegationDetector: {e}")
+
+clinical_ner = ClinicalBERTNER()
+try:
+    # Pass negex processor directly to NER via dependency injection
+    clinical_ner.load(negex_processor=ml_negation)
 except Exception as e:
     print(f"Failed to load ClinicalBERTNER: {e}")
-    bert_ner = None
-
-proc = NegExProcessor()
 
 print("Loading Topic Models...")
-# For real app, you would load pre-fitted models from disk.
-# Here we will hold stub implementations until fit is called via a startup or admin script.
 lda_model = LDATopicModel(n_topics=5)
 bertopic_model = BERTopicModel()
 
-# Initialize the Topic Comparison Engine for the WOW factor /trends endpoint
-comparison_engine = TopicComparisonEngine()
+comparison_engine = UnifiedTopicEngine()
 try:
     hist_path = "data/historical_articles.csv"
     new_path = "data/new_articles.csv"
     comparison_engine.initialize(hist_path, new_path)
-    # Ensure backwards compatibility for legacy endpoints by aliasing
     if comparison_engine.is_ready:
-        lda_model = comparison_engine.lda_historical
+        lda_model = comparison_engine.lda_model
+        bertopic_model = comparison_engine.bert_model
 except Exception as e:
-    print("Could not initialize Topic Comparison Engine:", e)
+    print("Could not initialize Unified Topic Engine:", e)
 
 
 # --- Schemas for Requests ---
 class NERRequest(BaseModel):
     doc_id: str = "doc_0"
     text: str
-    use_bert: bool = False
+    use_bert: bool = True # Obsolete parameter, kept for backwards compatibility but forced True natively
 
 class TopicRequest(BaseModel):
     doc_ids: List[str]
@@ -85,12 +84,9 @@ def health_check():
 
 @app.post("/ner", response_model=DocumentNEROutput)
 def extract_entities(req: NERRequest):
-    if req.use_bert and bert_ner is not None:
-        entities = bert_ner.extract(req.text, apply_negex=True)
-        model_used = "clinical_bert+negex"
-    else:
-        entities = gazetteer_ner.extract(req.text, apply_negex=True)
-        model_used = "gazetteer+negex"
+    # Completely AI-driven NER Pipeline
+    entities = clinical_ner.extract(req.text, apply_negex=True)
+    model_used = "clinical_bert+ml_negation"
         
     n_neg = sum(1 for e in entities if e.negation == "negated")
     n_aff = sum(1 for e in entities if e.negation == "affirmed")
@@ -109,9 +105,9 @@ def extract_entities(req: NERRequest):
 @app.post("/negation")
 def detailed_negation(req: ExplainRequest):
     """
-    Returns the exact windows and triggers found for each entity, aiding explainability.
+    Returns ML explanations out of the unified pipeline.
     """
-    entities = gazetteer_ner.extract(req.text, apply_negex=True)
+    entities = clinical_ner.extract(req.text, apply_negex=True)
     explanation = []
     for e in entities:
         explanation.append({
@@ -155,12 +151,11 @@ def get_topic_explanation():
         return {"topics": []}
     return {"topics": lda_model.to_topic_descriptors()}
 
-@app.get("/trends")
-def get_topic_trends():
-    """Returns the WOW factor comparative analysis of Emerging vs Historical topics."""
+@app.get("/unified_topics")
+def get_unified_topics():
     if not comparison_engine.is_ready:
-        raise HTTPException(status_code=500, detail="Comparison Engine not initialized.")
-    return comparison_engine.get_trends()
+        raise HTTPException(status_code=500, detail="Unified Engine not initialized.")
+    return comparison_engine.get_unified_data()
 
 if __name__ == "__main__":
     import uvicorn
